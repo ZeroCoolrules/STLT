@@ -31,7 +31,7 @@ class LiveChainTest {
     fun readsTokenAndSafe() = runBlocking {
         val repo = WalletRepository(net)
         val token = repo.loadTokenSnapshot().getOrThrow()
-        assertTrue("symbol is read from chain", token.symbol.isNotBlank())
+        assertEquals("STLT", token.symbol)
         assertEquals(0, BigDecimal("21000000").compareTo(token.maxSupply))
         assertTrue(token.owner.equals(net.ownerSafe, ignoreCase = true))
 
@@ -47,7 +47,7 @@ class LiveChainTest {
         val events = ExplorerRepository(net).loadEvents().getOrThrow()
         assertTrue(events.any { it.title == "Mint" })
         assertTrue(events.any { it.title == "Ownership transferred" })
-        // v2 uses Ownable2Step: the Safe was offered ownership first, then accepted it.
+        // The token uses Ownable2Step: the Safe was offered ownership first, then accepted it.
         assertTrue(events.any { it.title == "Ownership offered" })
         events.forEach { println("LIVE event=$it") }
     }

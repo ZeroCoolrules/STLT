@@ -38,10 +38,11 @@ object DeploymentConfig {
     }
 
     /**
-     * Base Sepolia testnet deployment v2 (Ownable2Step build), done 2026-12-07 with Hardhat Ignition
-     * (tx 0x8195d1d8312fc4b61343fcd5fa8497188d5c7284a81c90ad65e18e9524ebd0e4).
-     * The Safe accepted ownership on 2026-12-07 (tx 0x878cfbdcca51aca514495b25959cda5f5832b65efed61d4d638a774edd98f7c9).
-     * The v1 token 0x0602074976325a455BA3Fc53fD43294C5a3ABd66 (2026-09-26, one-step Ownable) is retired.
+     * Base Sepolia testnet deployment v3: the Stiletto (STLT) token, done 2026-12-13 with Hardhat Ignition
+     * (tx 0xade1a10ddb631653df2458d1b08610047afafbb41adfde5a5388381b7e62356d, block 70992222). Same contract code as v2;
+     * only the on-chain name and symbol changed. The Safe was nominated as owner and has to call acceptOwnership().
+     * v2 0xc74708521D7c6155c0a79c7786D9faB47283341d and v1 0x0602074976325a455BA3Fc53fD43294C5a3ABd66 are retired
+     * (both still report the token's old name on-chain).
      */
     val BASE_SEPOLIA = NetworkConfig(
         name = "Base Sepolia",
@@ -50,11 +51,11 @@ object DeploymentConfig {
         explorerUrl = "https://sepolia.basescan.org",
         blockscoutApiUrl = "https://base-sepolia.blockscout.com/api/v2",
         safeNetworkPrefix = "basesep",
-        stilettoToken = "0xc74708521D7c6155c0a79c7786D9faB47283341d",
+        stilettoToken = "0x9348cA1F13446318409277171b0F32D3500635EB",
         ownerSafe = "0xd8cb95124fbc5611Ad834ac3efDff85048FA0724",
         treasury = "0x375CEf117533803cB287ad80Ddca179117e63BEE",
         devFund = "0x391F652bc3c948dBf7Bde95591eB9Dac13B18ea1",
-        deployBlock = 68675740L
+        deployBlock = 70992222L
     )
 
     /**

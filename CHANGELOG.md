@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-13 — Point the app at the Stiletto (STLT) v3 token
+
+**Why:** a token's name and symbol are fixed when it is deployed, so v2 kept showing its old name on-chain. v3 was
+deployed on Base Sepolia with the same contract code, named Stiletto / STLT.
+
+- `config/DeploymentConfig.kt`: Base Sepolia `stilettoToken` is now `0x9348cA1F13446318409277171b0F32D3500635EB`,
+  `deployBlock` 70992222. Owner Safe, treasury and dev fund are unchanged.
+- Until the owner Safe calls `acceptOwnership()` on v3, the app shows the deployer as owner and the Safe as offered owner.
+- Tests: the config test checks the v3 address and deploy block. The live test expects symbol `STLT` again.
+
 ## 2026-12-11 — Rename the app to Stiletto
 
 **Why:** owner request: the project is now called Stiletto (token name Stiletto, symbol STLT). Rename only; no logic,
